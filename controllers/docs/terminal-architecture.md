@@ -147,6 +147,10 @@ pipes, merged stderr, and `shell=False`. `host_child_environment()` removes
 from their `_ORIG` values and removes `_PYI_*` bootloader variables, allowing host
 programs to load their own libraries.
 
+Each command runs through `eval` in the persistent shell with `/dev/null` as its
+stdin, because the shell reads its own commands from stdin. Programs that read
+stdin see end of file.
+
 Each command is followed by `printf` of a UUID-derived marker, `$?`, and `$PWD`.
 The marker ends collection and reports shell directory changes caused by `cd`.
 Shell variables, functions, and exports otherwise persist across commands.

@@ -324,6 +324,9 @@ class TerminalService:
                 marker_cmd = ""
             else:
                 # The marker also reports the shell's directory, which commands may change with cd.
+                # The shell reads its commands from stdin. eval keeps the command in this shell, with
+                # /dev/null as stdin so that it cannot consume the marker or its own later lines.
+                cmd = f"eval {shlex.quote(cmd)} </dev/null"
                 marker_cmd = f"printf '%s%s %s\\n' '{marker}' $? \"$PWD\""
 
             # Execute command with marker

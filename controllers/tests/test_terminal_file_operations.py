@@ -257,6 +257,23 @@ class TerminalCommandStatusTests(unittest.TestCase):
         asyncio.run(exercise())
 
     @unittest.skipIf(sys.platform == 'win32', 'the bash session is Unix-only')
+    def test_command_reading_stdin_does_not_consume_the_command_stream(self):
+        reader = f"{shlex.quote(sys.executable)} -c 'import sys; print(len(sys.stdin.read()))'"
+
+        async def exercise():
+            service = TerminalService()
+            try:
+                await service.run_command('noca_kept=1', timeout=5)
+                result = await service.run_command(f'{reader}\necho second', timeout=5)
+                self.assertTrue(result.success, result)
+                self.assertEqual(result.output, '0\nsecond')
+                result = await service.run_command('echo "$noca_kept"', timeout=5)
+                self.assertEqual(result.output, '1')
+            finally:
+                service.__del__()
+        asyncio.run(exercise())
+
+    @unittest.skipIf(sys.platform == 'win32', 'the bash session is Unix-only')
     def test_session_restart_survives_a_removed_working_directory(self):
         async def exercise():
             service = TerminalService()

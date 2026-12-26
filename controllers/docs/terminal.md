@@ -179,7 +179,8 @@ and current directory remain for the next request. By contrast, `exit 7` directl
 exits that parent shell; a later command starts a replacement and loses its
 shell-local state. Avoid interactive prompts, terminal editors, and programs
 requiring a PTY: this protocol supplies command text and a completion marker,
-not interactive terminal input.
+not interactive terminal input. In Bash, a command that reads stdin sees end of
+file; use a pipe, file redirection, or a heredoc to give it input.
 
 The response joins output lines with `\n` and removes their original line-ending
 characters. A command's final unterminated output is preserved before the marker,

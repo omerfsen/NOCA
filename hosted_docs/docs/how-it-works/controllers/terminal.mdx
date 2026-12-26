@@ -84,7 +84,7 @@ The async admission response contains:
 4. It waits for the marker, shell exit, or execution timeout, then returns the result and releases the lock.
 5. Inspect `success`, `return_code`, and the resulting target state before dependent work.
 
-Output is text assembled from lines joined with `\n`. An unterminated final output line is retained, but original line endings are not. There is no separate stderr stream or interactive pseudo-terminal (PTY); commands that require terminal editors or interactive input do not fit this request/completion protocol.
+Output is text assembled from lines joined with `\n`. An unterminated final output line is retained, but original line endings are not. There is no separate stderr stream or interactive pseudo-terminal (PTY); commands that require terminal editors or interactive input do not fit this request/completion protocol. In Bash, a command that reads stdin sees end of file; use a pipe, file redirection, or a heredoc to give it input.
 
 ### Submit and poll an asynchronous command
 
