@@ -172,6 +172,7 @@ A normal result records `_last_output` and returns `success`, `output`, `error`,
 `return_code`, and `working_directory`. Status zero makes `success=true`.
 Shell exit before the marker can supply a process return code. There is no
 separate stderr channel, PTY protocol, or byte-preserving command-output stream.
+Output bytes that are not valid UTF-8 become U+FFFD.
 
 The queue and collected output list have no explicit size ceiling. Queue polling
 can block the event loop for 0.1 seconds at a time; pipe writes and shell closing

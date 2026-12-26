@@ -128,6 +128,8 @@ class TerminalService:
         """Start a background thread to read output from the process."""
 
         process, output_queue = self._process, self._output_queue
+        # An invalid byte must not stop the reader; commands written to stdin stay strict.
+        process.stdout.reconfigure(errors="replace")
 
         def read_output():
             try:

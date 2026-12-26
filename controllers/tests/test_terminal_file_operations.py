@@ -175,6 +175,21 @@ class TerminalCommandStatusTests(unittest.TestCase):
                 service.__del__()
         asyncio.run(exercise())
 
+    @unittest.skipIf(sys.platform == 'win32', 'the bash session is Unix-only')
+    def test_output_that_is_not_utf8_does_not_stop_the_reader(self):
+        async def exercise():
+            service = TerminalService()
+            try:
+                await service.run_command('noca_kept=1', timeout=5)
+                result = await service.run_command(r"printf 'caf\351\n'; echo second", timeout=5)
+                self.assertTrue(result.success, result)
+                self.assertEqual(result.output, 'caf\ufffd\nsecond')
+                result = await service.run_command('echo "$noca_kept"', timeout=5)
+                self.assertEqual(result.output, '1')
+            finally:
+                service.__del__()
+        asyncio.run(exercise())
+
     def test_exit_status_shell_exit_recovery_and_serialization(self):
         async def exercise():
             service = TerminalService()
